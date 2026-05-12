@@ -58,11 +58,16 @@ description: "Task list for Edit Existing Task (STORY-02.03)"
 
 > **Write these tests FIRST — verify they FAIL before writing any implementation**
 
-- [ ] T006 [P] [US1] Unit test for TaskForm in edit mode (pre-filled values, save with changes, cancel) in tests/unit/components/TaskForm.edit.test.tsx
-- [ ] T007 [P] [US1] Unit test for useTaskBoard updateTask action and state transitions in tests/unit/hooks/useTaskBoard.edit.test.ts
-- [ ] T008 [P] [US1] Unit test for TaskDetail component renders Edit button and switches to edit mode in tests/unit/components/TaskDetail.test.tsx
-- [ ] T009 [P] [US1] Integration test for edit-task feature slice (select task, open edit form, save, confirm update) in tests/integration/edit-task/EditTask.test.tsx
-- [ ] T010 [P] [US1] E2E test for edit-task user journey (AC-1 through AC-4) in tests/e2e/edit-task.spec.ts
+**UNIT TESTS (70%):**
+- [ ] T006 [P] [US1] Unit test: TaskForm edit mode — pre-filled values, save with changes, cancel in tests/unit/components/TaskForm.edit.test.tsx
+- [ ] T007 [P] [US1] Unit test: useTaskBoard updateTask action and state transitions in tests/unit/hooks/useTaskBoard.edit.test.ts
+- [ ] T008 [P] [US1] Unit test: TaskDetail renders Edit button and switches to edit mode in tests/unit/components/TaskDetail.test.tsx
+
+**INTEGRATION TESTS (20%):**
+- [ ] T009 [P] [US1] Integration test: edit-task slice — select task, open pre-filled form, save, confirm update on board in tests/integration/edit-task/EditTask.test.tsx
+
+**E2E TESTS (10%):**
+- [ ] T010 [P] [US1] E2E test: edit-task user journey (AC-1 through AC-4) in tests/e2e/edit-task.spec.ts
 
 ### Implementation for User Story 1
 

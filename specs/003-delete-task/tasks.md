@@ -58,11 +58,16 @@ description: "Task list for Delete Task with Confirmation (STORY-02.04)"
 
 > **Write these tests FIRST — verify they FAIL before writing any implementation**
 
-- [ ] T006 [P] [US1] Unit test for ConfirmDialog renders message, Confirm and Cancel buttons with correct styles in tests/unit/components/ConfirmDialog.test.tsx
-- [ ] T007 [P] [US1] Unit test for useTaskBoard deleteTask action removes task from state by id in tests/unit/hooks/useTaskBoard.delete.test.ts
-- [ ] T008 [P] [US1] Unit test for Delete trigger on TaskCard/TaskDetail opens ConfirmDialog in tests/unit/components/TaskCard.delete.test.tsx
-- [ ] T009 [P] [US1] Integration test for delete-task feature slice (trigger delete, confirm, task gone; trigger delete, cancel, task remains) in tests/integration/delete-task/DeleteTask.test.tsx
-- [ ] T010 [P] [US1] E2E test for delete-task user journey (AC-1 through AC-3) in tests/e2e/delete-task.spec.ts
+**UNIT TESTS (70%):**
+- [ ] T006 [P] [US1] Unit test: ConfirmDialog renders message, Confirm and Cancel buttons with correct styles in tests/unit/components/ConfirmDialog.test.tsx
+- [ ] T007 [P] [US1] Unit test: useTaskBoard deleteTask action removes task from state by id in tests/unit/hooks/useTaskBoard.delete.test.ts
+- [ ] T008 [P] [US1] Unit test: Delete trigger on TaskCard/TaskDetail opens ConfirmDialog in tests/unit/components/TaskCard.delete.test.tsx
+
+**INTEGRATION TESTS (20%):**
+- [ ] T009 [P] [US1] Integration test: delete-task slice — confirm removes task; cancel leaves task intact in tests/integration/delete-task/DeleteTask.test.tsx
+
+**E2E TESTS (10%):**
+- [ ] T010 [P] [US1] E2E test: delete-task user journey (AC-1 through AC-3) in tests/e2e/delete-task.spec.ts
 
 ### Implementation for User Story 1
 

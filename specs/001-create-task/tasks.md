@@ -63,10 +63,15 @@ description: "Task list for Create Task Form (STORY-02.01)"
 
 > **Write these tests FIRST — verify they FAIL before writing any implementation**
 
-- [ ] T012 [P] [US1] Unit test for TaskForm component render, field binding, and validation in tests/unit/components/TaskForm.test.tsx
-- [ ] T013 [P] [US1] Unit test for useTaskBoard addTask action and state transitions in tests/unit/hooks/useTaskBoard.test.ts
-- [ ] T014 [P] [US1] Integration test for create-task feature slice (Board renders form, dispatches task) in tests/integration/create-task/CreateTask.test.tsx
-- [ ] T015 [P] [US1] E2E test for create-task user journey (AC-1 through AC-5) in tests/e2e/create-task.spec.ts
+**UNIT TESTS (70%):**
+- [ ] T012 [P] [US1] Unit test: TaskForm render, field binding, and Title validation in tests/unit/components/TaskForm.test.tsx
+- [ ] T013 [P] [US1] Unit test: useTaskBoard addTask action and state transitions in tests/unit/hooks/useTaskBoard.test.ts
+
+**INTEGRATION TESTS (20%):**
+- [ ] T014 [P] [US1] Integration test: create-task slice — Board opens form, fills fields, dispatches task in tests/integration/create-task/CreateTask.test.tsx
+
+**E2E TESTS (10%):**
+- [ ] T015 [P] [US1] E2E test: create-task user journey (AC-1 through AC-5) in tests/e2e/create-task.spec.ts
 
 ### Implementation for User Story 1
 
