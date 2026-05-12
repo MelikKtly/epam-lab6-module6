@@ -1,7 +1,7 @@
 <!--
 Sync Impact Report
-Version change: 2.0.0 -> 2.1.0
-Modified principles: I. Test-First Specification Fidelity -> I. Test-Driven Development from Specification; II. Coverage Pyramid and Risk-Based Depth -> II. Coverage Requirements and Static Analysis Gates
+Version change: 2.1.0 -> 2.2.0
+Modified principles: III. Test Organization Mirrors Product Slices -> III. Test Types and Organization; IV. Naming Conventions Are Executable Documentation -> IV. Naming Conventions; V. Arrange-Act-Assert and Test Independence -> V. Test Anatomy
 Added sections: none
 Removed sections: none
 Templates requiring updates: .specify/templates/plan-template.md ✅ no changes required; .specify/templates/spec-template.md ✅ no changes required; .specify/templates/tasks-template.md ✅ no changes required; .specify/templates/commands/*.md ⚠ no command templates present to validate
@@ -18,14 +18,14 @@ Every feature MUST use a Test-Driven Development (TDD) approach derived from app
 ### II. Coverage Requirements and Static Analysis Gates
 The default automated testing distribution MUST target approximately 70% unit coverage, 20% integration coverage, and 10% end-to-end coverage, unless a plan documents an explicit risk-based exception. Unit tests MUST prioritize services, utilities, and business logic; integration tests MUST cover API endpoints and database operations; end-to-end tests MUST focus on critical user workflows only. Static analysis MUST run with strict type-checking and an enforced linter configuration before merge. Coverage targets for affected feature scope MUST meet or exceed 80% line coverage, 75% branch coverage, and 75% mutation score. Rationale: this profile maximizes fast feedback while maintaining strong regression and assertion quality.
 
-### III. Test Organization Mirrors Product Slices
-Test suites MUST be organized by test level and mirror the product structure they validate. Unit tests MUST live under tests/unit and map to source modules or React components; integration tests MUST live under tests/integration and group by feature slice; end-to-end tests MUST live under tests/e2e and group by user journey such as create-task, edit-task, and delete-task. Rationale: mirrored structure keeps traceability from specification to implementation to test evidence.
+### III. Test Types and Organization
+Test files MUST be organized by test level with directory paths that mirror the source they cover. Unit test files MUST follow the path pattern `tests/unit/**/*.test.[ext]` and mirror the `src/` directory structure one-to-one, with exactly one test file per source file. Integration test files MUST follow `tests/integration/**/*.test.[ext]` and be grouped by feature slice. End-to-end test files MUST follow `tests/e2e/**/*.spec.[ext]` and be grouped by user journey. Rationale: mirrored structure keeps traceability from specification to implementation to test evidence clear at a glance.
 
-### IV. Naming Conventions Are Executable Documentation
-Test files, suites, and cases MUST communicate behavior in domain language. Unit and integration files MUST use the *.test.* suffix, end-to-end files MUST use the *.spec.* suffix, suites MUST name the component or journey under test, and individual cases MUST describe observable outcomes using a should/when phrasing. Rationale: readable test names are the quickest way to verify whether the task-management stories are fully covered.
+### IV. Naming Conventions
+Test file names, suite names, and case names MUST communicate behavior in domain language. Unit and integration test files MUST be named `ComponentName.test.[ext]`; end-to-end test files MUST be named `user-journey-name.spec.[ext]`. Test suites MUST use `describe('ComponentName', ...)` identifying the subject under test. Individual test cases MUST use `it('should do X when Y', ...)` phrasing that describes observable behavior. Rationale: readable test names are the quickest way to verify whether the task-management stories are fully covered.
 
-### V. Arrange-Act-Assert and Test Independence
-Each automated test MUST follow a clear Arrange-Act-Assert structure and MUST be runnable in isolation. Shared mutable state, implicit ordering, and cross-test coupling are prohibited; setup MAY be extracted only when it preserves readability and independence. Rationale: isolated tests produce reliable failures and simplify AI-assisted iteration.
+### V. Test Anatomy
+Each test MUST follow the Arrange-Act-Assert (AAA) pattern as its primary structure. Setup that is specific to a single test context MUST use `beforeEach`; using `beforeAll` for test-specific state is prohibited. Each test MUST be fully independent and runnable in isolation without relying on execution order or the side-effects of other tests. Shared global state between tests is prohibited. Rationale: independent, well-structured tests produce reliable failures and simplify AI-assisted iteration.
 
 ### VI. Controlled Mocking and Test Data
 Teams MUST mock or stub only true external dependencies, nondeterministic time sources, and expensive infrastructure boundaries. Code owned by this repository, simple utilities, and core business rules MUST be exercised directly. Complex fixtures MUST be created through explicit factory helpers so test data remains readable and reusable. Rationale: over-mocking hides behavioral regressions, while disciplined factories keep task examples realistic.
@@ -59,4 +59,4 @@ This constitution is the authoritative standard for planning, implementing, and 
 - PATCH version bumps are required for clarifications, wording refinements, and non-semantic edits.
 - Compliance reviews MUST happen during plan creation, task generation, implementation review, and any retroactive constitution amendment.
 
-**Version**: 2.1.0 | **Ratified**: 2026-05-10 | **Last Amended**: 2026-05-12
+**Version**: 2.2.0 | **Ratified**: 2026-05-10 | **Last Amended**: 2026-05-12
