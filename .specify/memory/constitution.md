@@ -1,7 +1,7 @@
 <!--
 Sync Impact Report
-Version change: 2.2.0 -> 2.3.0
-Modified principles: VI. Controlled Mocking and Test Data -> VI. Mocking and Test Data; VII. Behavioral Quality Gates -> VII. Quality Criteria
+Version change: 2.3.0 -> 2.4.0
+Modified principles: VIII. Tooling and Automation Enforcement -> VIII. Tools and Frameworks
 Added sections: none
 Removed sections: none
 Templates requiring updates: .specify/templates/plan-template.md ✅ no changes required; .specify/templates/spec-template.md ✅ no changes required; .specify/templates/tasks-template.md ✅ no changes required; .specify/templates/commands/*.md ⚠ no command templates present to validate
@@ -37,8 +37,38 @@ Quality gates MUST be enforced before merge: mutation score MUST reach 75% minim
 
 The following anti-patterns are prohibited: testing private methods or internal state; interdependent tests whose results depend on execution order; brittle tests that break on valid refactoring unrelated to behavior; flaky tests with intermittent failures; tests that contain no assertions; and copy-pasted test logic that should instead be extracted into shared helpers. Rationale: high coverage without strong, independent assertions creates false confidence and conceals real regressions.
 
-### VIII. Tooling and Automation Enforcement
-The default frontend stack for this repository is React with TypeScript, and plans MUST retain strict TypeScript checking unless an approved exception is documented. Feature plans MUST declare the concrete test runner, browser automation tool, linting tool, coverage tool, and mutation-analysis approach before implementation starts; pull requests MUST include the commands or CI jobs used to verify them. Rationale: this lab is intended to teach repeatable testing discipline, which requires explicit tooling and executable verification steps.
+### VIII. Tools and Frameworks
+
+**Static analysis**
+- Type checker: TypeScript in strict mode (`strict: true`, `noImplicitAny`, `strictNullChecks`)
+- Linter: ESLint with the project ESLint config (e.g., `eslint.config.js` or `.eslintrc`)
+
+**Unit and integration testing**
+- Framework: Vitest (latest) or Jest 29.x — declare the chosen runner in the plan
+- Assertion: built-in `expect` from the chosen framework
+- Mocking: `vi.mock` / `jest.mock` for modules; MSW for HTTP boundaries
+
+**End-to-end testing**
+- Framework: Playwright (latest) — grouped by user journey under `tests/e2e/`
+- Optional: Stagehand for AI-native browser automation
+
+**Coverage and quality**
+- Coverage tool: Istanbul / c8 via the test runner (80% line minimum)
+- Mutation testing: Stryker Mutator for TypeScript/JavaScript (75% score minimum)
+
+**Execution commands** *(fill in with actual project scripts before implementation starts)*
+- Type check: `npx tsc --noEmit`
+- Lint: `npx eslint src`
+- Run all tests: `[NEEDS CLARIFICATION: e.g., npm test]`
+- Run unit tests: `[NEEDS CLARIFICATION: e.g., npx vitest run tests/unit]`
+- Run integration tests: `[NEEDS CLARIFICATION: e.g., npx vitest run tests/integration]`
+- Run E2E tests: `npx playwright test`
+- Generate coverage: `[NEEDS CLARIFICATION: e.g., npx vitest run --coverage]`
+- Run mutation testing: `npx stryker run`
+
+**Pre-commit hook**: typecheck + lint + unit tests must all pass before commit is allowed.
+
+**CI/CD pipeline** (main branch): all static analysis checks + unit + integration + E2E tests + coverage report + mutation score check MUST pass before merge. Rationale: automated enforcement removes human error from quality gates and keeps the feedback loop reliable.
 
 ## Project Testing Standards
 
@@ -63,4 +93,4 @@ This constitution is the authoritative standard for planning, implementing, and 
 - PATCH version bumps are required for clarifications, wording refinements, and non-semantic edits.
 - Compliance reviews MUST happen during plan creation, task generation, implementation review, and any retroactive constitution amendment.
 
-**Version**: 2.3.0 | **Ratified**: 2026-05-10 | **Last Amended**: 2026-05-12
+**Version**: 2.4.0 | **Ratified**: 2026-05-10 | **Last Amended**: 2026-05-12
