@@ -26,13 +26,13 @@ description: "Task list for Create Task Form (STORY-02.01)"
 
 **Purpose**: Project initialization, tooling, and test runner configuration
 
-- [ ] T001 Initialize React + TypeScript project (Vite or CRA) with strict tsconfig in tsconfig.json
-- [ ] T002 [P] Install and configure Vitest with jsdom environment for unit and integration tests
-- [ ] T003 [P] Install and configure Playwright for E2E tests under tests/e2e/
-- [ ] T004 [P] Configure ESLint with TypeScript and React rules in eslint.config.js
-- [ ] T005 [P] Configure Istanbul/c8 coverage reporting with 80% line threshold in vitest.config.ts
-- [ ] T006 [P] Configure Stryker Mutator for TypeScript in stryker.config.json (75% mutation score threshold)
-- [ ] T007 Configure pre-commit hook to run typecheck + lint + unit tests before every commit
+- [X] T001 Initialize React + TypeScript project (Vite or CRA) with strict tsconfig in tsconfig.json
+- [X] T002 [P] Install and configure Vitest with jsdom environment for unit and integration tests
+- [X] T003 [P] Install and configure Playwright for E2E tests under tests/e2e/
+- [X] T004 [P] Configure ESLint with TypeScript and React rules in eslint.config.js
+- [X] T005 [P] Configure Istanbul/c8 coverage reporting with 80% line threshold in vitest.config.ts
+- [X] T006 [P] Configure Stryker Mutator for TypeScript in stryker.config.json (75% mutation score threshold)
+- [X] T007 Configure pre-commit hook to run typecheck + lint + unit tests before every commit
 
 ---
 
@@ -42,10 +42,10 @@ description: "Task list for Create Task Form (STORY-02.01)"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T008 Define Task type and TaskStatus enum in src/types/task.ts
-- [ ] T009 [P] Implement useTaskBoard state management hook (add/edit/delete) in src/hooks/useTaskBoard.ts
-- [ ] T010 [P] Create Board component skeleton with column layout in src/components/Board.tsx
-- [ ] T011 [P] Create TaskCard component skeleton in src/components/TaskCard.tsx
+- [X] T008 Define Task type and TaskStatus enum in src/types/task.ts
+- [X] T009 [P] Implement useTaskBoard state management hook (add/edit/delete) in src/hooks/useTaskBoard.ts
+- [X] T010 [P] Create Board component skeleton with column layout in src/components/Board.tsx
+- [X] T011 [P] Create TaskCard component skeleton in src/components/TaskCard.tsx
 
 **Checkpoint**: Foundation ready — user story implementation can now begin
 
@@ -64,25 +64,25 @@ description: "Task list for Create Task Form (STORY-02.01)"
 > **Write these tests FIRST — verify they FAIL before writing any implementation**
 
 **UNIT TESTS (70%):**
-- [ ] T012 [P] [US1] Unit test: TaskForm render, field binding, and Title validation in tests/unit/components/TaskForm.test.tsx
-- [ ] T013 [P] [US1] Unit test: useTaskBoard addTask action and state transitions in tests/unit/hooks/useTaskBoard.test.ts
+- [X] T012 [P] [US1] Unit test: TaskForm render, field binding, and Title validation in tests/unit/components/TaskForm.test.tsx
+- [X] T013 [P] [US1] Unit test: useTaskBoard addTask action and state transitions in tests/unit/hooks/useTaskBoard.test.ts
 
 **INTEGRATION TESTS (20%):**
-- [ ] T014 [P] [US1] Integration test: create-task slice — Board opens form, fills fields, dispatches task in tests/integration/create-task/CreateTask.test.tsx
+- [X] T014 [P] [US1] Integration test: create-task slice — Board opens form, fills fields, dispatches task in tests/integration/create-task/CreateTask.test.tsx
 
 **E2E TESTS (10%):**
-- [ ] T015 [P] [US1] E2E test: create-task user journey (AC-1 through AC-5) in tests/e2e/create-task.spec.ts
+- [X] T015 [P] [US1] E2E test: create-task user journey (AC-1 through AC-5) in tests/e2e/create-task.spec.ts
 
 ### Implementation for User Story 1
 
-- [ ] T016 [P] [US1] Create TaskForm component with Title input and Description textarea in src/components/TaskForm.tsx
-- [ ] T017 [US1] Implement modal open/close visibility logic in TaskForm.tsx (Escape key + outside-click close)
-- [ ] T018 [US1] Implement client-side validation: block Save when Title is empty, display error message in TaskForm.tsx
-- [ ] T019 [US1] Implement Cancel handler that closes form without creating a task in TaskForm.tsx
-- [ ] T020 [US1] Implement Save handler that calls onSave(title, description) and closes form in TaskForm.tsx
-- [ ] T021 [US1] Add auto-focus to Title input on form open in TaskForm.tsx
-- [ ] T022 [US1] Wire "+ Add Task" button in Board column to open TaskForm modal in src/components/Board.tsx
-- [ ] T023 [US1] Dispatch addTask in useTaskBoard when TaskForm onSave fires; append task to column in src/hooks/useTaskBoard.ts
+- [X] T016 [P] [US1] Create TaskForm component with Title input and Description textarea in src/components/TaskForm.tsx
+- [X] T017 [US1] Implement modal open/close visibility logic in TaskForm.tsx (Escape key + outside-click close)
+- [X] T018 [US1] Implement client-side validation: block Save when Title is empty, display error message in TaskForm.tsx
+- [X] T019 [US1] Implement Cancel handler that closes form without creating a task in TaskForm.tsx
+- [X] T020 [US1] Implement Save handler that calls onSave(title, description) and closes form in TaskForm.tsx
+- [X] T021 [US1] Add auto-focus to Title input on form open in TaskForm.tsx
+- [X] T022 [US1] Wire "+ Add Task" button in Board column to open TaskForm modal in src/components/Board.tsx
+- [X] T023 [US1] Dispatch addTask in useTaskBoard when TaskForm onSave fires; append task to column in src/hooks/useTaskBoard.ts
 
 **Checkpoint**: At this point, all five acceptance criteria for STORY-02.01 should pass independently
 
@@ -90,10 +90,10 @@ description: "Task list for Create Task Form (STORY-02.01)"
 
 ## Phase N: Polish & Cross-Cutting Concerns
 
-- [ ] T024 [P] Run coverage report and add gap-filling unit tests to reach 80% line / 75% branch in tests/
-- [ ] T025 [P] Run Stryker mutation analysis on TaskForm and useTaskBoard; reach 75% mutation score
-- [ ] T026 [P] Run `npx tsc --noEmit` and `npx eslint src` — resolve all errors
-- [ ] T027 Code cleanup and accessibility pass (focus management, ARIA labels) in src/components/TaskForm.tsx
+- [X] T024 [P] Run coverage report and add gap-filling unit tests to reach 80% line / 75% branch in tests/
+- [X] T025 [P] Run Stryker mutation analysis on TaskForm and useTaskBoard; reach 75% mutation score
+- [X] T026 [P] Run `npx tsc --noEmit` and `npx eslint src` — resolve all errors
+- [X] T027 Code cleanup and accessibility pass (focus management, ARIA labels) in src/components/TaskForm.tsx
 
 ---
 

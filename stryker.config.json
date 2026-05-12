@@ -1,0 +1,21 @@
+{
+  "$schema": "https://stryker-mutator.io/schemas/stryker-schema.json#",
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vitest.config.ts"
+  },
+  "mutate": [
+    "src/**/*.{ts,tsx}",
+    "!src/main.tsx",
+    "!src/vite-env.d.ts"
+  ],
+  "thresholds": {
+    "high": 80,
+    "low": 75,
+    "break": 75
+  },
+  "reporters": ["html", "clear-text", "progress"],
+  "htmlReporter": {
+    "fileName": "reports/mutation/report.html"
+  }
+}
