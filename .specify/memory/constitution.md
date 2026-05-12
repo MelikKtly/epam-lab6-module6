@@ -1,7 +1,7 @@
 <!--
 Sync Impact Report
-Version change: 2.1.0 -> 2.2.0
-Modified principles: III. Test Organization Mirrors Product Slices -> III. Test Types and Organization; IV. Naming Conventions Are Executable Documentation -> IV. Naming Conventions; V. Arrange-Act-Assert and Test Independence -> V. Test Anatomy
+Version change: 2.2.0 -> 2.3.0
+Modified principles: VI. Controlled Mocking and Test Data -> VI. Mocking and Test Data; VII. Behavioral Quality Gates -> VII. Quality Criteria
 Added sections: none
 Removed sections: none
 Templates requiring updates: .specify/templates/plan-template.md ✅ no changes required; .specify/templates/spec-template.md ✅ no changes required; .specify/templates/tasks-template.md ✅ no changes required; .specify/templates/commands/*.md ⚠ no command templates present to validate
@@ -27,11 +27,15 @@ Test file names, suite names, and case names MUST communicate behavior in domain
 ### V. Test Anatomy
 Each test MUST follow the Arrange-Act-Assert (AAA) pattern as its primary structure. Setup that is specific to a single test context MUST use `beforeEach`; using `beforeAll` for test-specific state is prohibited. Each test MUST be fully independent and runnable in isolation without relying on execution order or the side-effects of other tests. Shared global state between tests is prohibited. Rationale: independent, well-structured tests produce reliable failures and simplify AI-assisted iteration.
 
-### VI. Controlled Mocking and Test Data
-Teams MUST mock or stub only true external dependencies, nondeterministic time sources, and expensive infrastructure boundaries. Code owned by this repository, simple utilities, and core business rules MUST be exercised directly. Complex fixtures MUST be created through explicit factory helpers so test data remains readable and reusable. Rationale: over-mocking hides behavioral regressions, while disciplined factories keep task examples realistic.
+### VI. Mocking and Test Data
+Test doubles MUST be applied at the correct level of fidelity: **Mock** external services such as email providers, payment processors, and third-party APIs; **Stub** nondeterministic time sources such as `Date.now()` and timers; **Fake** infrastructure with in-memory implementations such as an in-memory database for unit tests. Complex test data MUST use test fixtures; shared setup logic MUST be extracted into explicit helper functions such as `createTestUser()` or `setupMockAPI()` rather than duplicated inline. Code owned by this repository and simple utilities MUST NOT be mocked — exercise them directly. Rationale: disciplined double strategy prevents behavioral regressions from over-mocking while keeping test data readable and maintainable.
 
-### VII. Behavioral Quality Gates
-Every automated test MUST validate observable behavior with meaningful assertions and MUST avoid tautologies, implementation-detail assertions, and private-state coupling. Unit tests SHOULD complete in under 1 second each, integration tests in under 5 seconds each, and any flaky or nondeterministic test MUST block completion until stabilized or removed. Mutation testing or equivalent assertion-strength review MUST achieve at least a 75% score for core business logic whenever a mutation tool is part of the selected stack. Rationale: high coverage without strong assertions creates false confidence.
+### VII. Quality Criteria
+A good test MUST satisfy all of the following: it tests observable behavior rather than implementation details; it has meaningful assertions that cannot be tautologically true (e.g., `expect(x).toBe(x)` is prohibited); it tests exactly one thing (single responsibility); it completes in under 1 second for unit tests or under 5 seconds for integration tests; and it is fully deterministic, producing the same result on every run.
+
+Quality gates MUST be enforced before merge: mutation score MUST reach 75% minimum using a tool such as Stryker, mutmut, or Pitest; always-true or tautological assertions are prohibited; all expected oracle values MUST be validated by a human reviewer before they are committed; coverage for affected scope MUST meet 80% line and 75% branch thresholds.
+
+The following anti-patterns are prohibited: testing private methods or internal state; interdependent tests whose results depend on execution order; brittle tests that break on valid refactoring unrelated to behavior; flaky tests with intermittent failures; tests that contain no assertions; and copy-pasted test logic that should instead be extracted into shared helpers. Rationale: high coverage without strong, independent assertions creates false confidence and conceals real regressions.
 
 ### VIII. Tooling and Automation Enforcement
 The default frontend stack for this repository is React with TypeScript, and plans MUST retain strict TypeScript checking unless an approved exception is documented. Feature plans MUST declare the concrete test runner, browser automation tool, linting tool, coverage tool, and mutation-analysis approach before implementation starts; pull requests MUST include the commands or CI jobs used to verify them. Rationale: this lab is intended to teach repeatable testing discipline, which requires explicit tooling and executable verification steps.
@@ -59,4 +63,4 @@ This constitution is the authoritative standard for planning, implementing, and 
 - PATCH version bumps are required for clarifications, wording refinements, and non-semantic edits.
 - Compliance reviews MUST happen during plan creation, task generation, implementation review, and any retroactive constitution amendment.
 
-**Version**: 2.2.0 | **Ratified**: 2026-05-10 | **Last Amended**: 2026-05-12
+**Version**: 2.3.0 | **Ratified**: 2026-05-10 | **Last Amended**: 2026-05-12
